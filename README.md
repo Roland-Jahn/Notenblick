@@ -1,6 +1,6 @@
 # Noten
 
-Eine kleine Web-App fürs iPhone, mit der Eltern die Schulnoten ihres Kindes in der Sekundarstufe 1 festhalten und Durchschnitte berechnen können.
+Eine kleine Web-App fürs iPhone, mit die Schulnoten in der Sekundarstufe 1 festhalten und Durchschnitte berechnen können.
 
 Die App besteht aus einer einzigen Datei (`index.html`). Sie läuft im Browser und lässt sich über Safari auf den Home-Bildschirm legen.
 
