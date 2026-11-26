@@ -7,8 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Notenblick">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" id="meta-theme" content="#f2f2f7">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAB30lEQVR42u3c2xGCMBRF0UvGEmwBG8OyrMwWsAgbcBw/JMlh1irAR9zeoCjLuu0FnzRLgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAH4kAciANxgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAHc7oMvO/n4+oF+MXt/hpyv0v/S01qIqWSpowgnVev3+SQRdwIacowQkbGoYzQVfVRlnFxGBu5a3vsAaky/nU4+WUljzs4ta0gDqaKw56SfuRhciAOxIE4EAfiQByIA3EgDsQB4kAciANxIA7Kf2Ur7neaJgeIA3EgDsSBOBAH4kAciANxgDgQB+KgnLIvPwAwORAH4kAciANxIA4QB+JAHIgDcSAOxEE5ZV9Oi5sciAPEgTgQB+JAHIgDcSAOxIE4QByIA3EgDsSBOBAH4kAciANxgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAH4iDXsm77QTftCrI18fV9B0+Ogx4x3dbZtoI4mC0OO0vuntJjcugjd21tKwyNw/AIXdV2mmeijAr6Eqx8Mxb+Nmsnfm7KCJscpkjQO2pkHPi0gjgQB+IAcSAOxIE4EAfiQByIA3EgDsQB4kAciANxIA7EgTgQB+JAHCAOxIE4EAfiYBJv5jVO7dF8cbMAAAAASUVORK5CYII=">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAB30lEQVR42u3c2xGCMBRF0UvGEmwBG8OyrMwWsAgbcBw/JMlh1irAR9zeoCjLuu0FnzRLgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAH4kAciANxgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAHc7oMvO/n4+oF+MXt/hpyv0v/S01qIqWSpowgnVev3+SQRdwIacowQkbGoYzQVfVRlnFxGBu5a3vsAaky/nU4+WUljzs4ta0gDqaKw56SfuRhciAOxIE4EAfiQByIA3EgDsQB4kAciANxIA7Kf2Ur7neaJgeIA3EgDsSBOBAH4kAciANxgDgQB+KgnLIvPwAwORAH4kAciANxIA4QB+JAHIgDcSAOxEE5ZV9Oi5sciAPEgTgQB+JAHIgDcSAOxIE4QByIA3EgDsSBOBAH4kAciANxgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAH4iDXsm77QTftCrI18fV9B0+Ogx4x3dbZtoI4mC0OO0vuntJjcugjd21tKwyNw/AIXdV2mmeijAr6Eqx8Mxb+Nmsnfm7KCJscpkjQO2pkHPi0gjgQB+IAcSAOxIE4EAfiQByIA3EgDsQB4kAciANxIA7EgTgQB+JAHCAOxIE4EAfiYBJv5jVO7dF8cbMAAAAASUVORK5CYII=">
 <title>Notenblick</title>
@@ -16,13 +15,14 @@
 :root{
   --bg:#f2f2f7;--card:#fff;--text:#1c1c1e;--muted:#6e6e73;--line:#e5e5ea;
   --accent:#2563eb;--accent-soft:#e0eaff;--danger:#d92d20;
-  --g1:#15803d;--g2:#4d9a2a;--g3:#a16207;--g4:#c2410c;--g5:#b91c1c;--g6:#7f1d1d;
+  --gruen:#15803d;--rot:#c0262d;--g1:#15803d;--g2:#4d9a2a;--g3:#a16207;--g4:#c2410c;--g5:#b91c1c;--g6:#7f1d1d;
 }
-@media (prefers-color-scheme: dark){
-  :root{--bg:#000;--card:#1c1c1e;--text:#f2f2f7;--muted:#98989f;--line:#2c2c2e;
+:root{color-scheme:light;--on-accent:#fff}
+:root.dunkel{color-scheme:dark}
+:root.dunkel{
+  --bg:#000;--card:#1c1c1e;--text:#f2f2f7;--muted:#98989f;--line:#2c2c2e;
   --accent:#5b8cff;--accent-soft:#1e2a4a;--danger:#ff6b5e;
-  --g1:#4ade80;--g2:#a3e635;--g3:#facc15;--g4:#fb923c;--g5:#f87171;--g6:#fca5a5;}
-}
+  --gruen:#4ade80;--rot:#ff6b6b;--g1:#4ade80;--g2:#a3e635;--g3:#facc15;--g4:#fb923c;--g5:#f87171;--g6:#fca5a5;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.35}
@@ -57,7 +57,7 @@ nav button.on{color:var(--accent)}
 label{display:block;font-size:14px;color:var(--muted);margin:14px 0 6px}
 input,select,textarea{width:100%;font-size:16px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-family:inherit}
 textarea{min-height:120px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:12px;border:0;font-size:16px;font-weight:600;background:var(--accent);color:#fff;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:12px;border:0;font-size:16px;font-weight:600;background:var(--accent);color:var(--on-accent);cursor:pointer}
 .btn.sec{background:var(--accent-soft);color:var(--accent)}
 .btn.danger{background:none;color:var(--danger)}
 .btn.full{width:100%;margin-top:10px}
@@ -65,15 +65,20 @@ textarea{min-height:120px;font-family:ui-monospace,Menlo,monospace;font-size:13p
 .btns .btn{flex:1}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{flex:1 1 auto;min-width:64px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:15px}
-.seg button.on{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+.seg button.on{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--on-accent)!important}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .grid button{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:18px;font-weight:600}
-.grid button.on{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;box-shadow:0 0 0 3px var(--accent-soft);transform:scale(1.06)}
+.grid button.on{background:var(--accent)!important;border-color:var(--accent)!important;color:var(--on-accent)!important;box-shadow:0 0 0 3px var(--accent-soft);transform:scale(1.06)}
 .grid button{transition:transform .1s}
 .gewaehlt{float:right;font-weight:700;color:var(--accent)}
+.status{display:flex;align-items:center;gap:8px;margin:16px 0 4px;font-size:15px;color:var(--muted)}
+.status.ok{color:var(--gruen)}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.swatch{width:48px;height:48px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.swatch.on{box-shadow:0 0 0 3px var(--text)}
 .hint{background:var(--accent-soft);color:var(--text);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
 .hint.warn{background:#fff4e5;color:#7a4b00}
-@media (prefers-color-scheme: dark){.hint.warn{background:#3a2a10;color:#ffd48a}}
+.dunkel .hint.warn{background:#3a2a10;color:#ffd48a}
 .empty{text-align:center;color:var(--muted);padding:30px 10px}
 .w-row{display:flex;align-items:center;gap:10px;margin:8px 0}
 .w-row span{flex:1}
@@ -98,7 +103,7 @@ h2{font-size:20px;margin:22px 0 4px}
 <script>
 "use strict";
 const APP = "noten";
-const VERSION = "1.4 · 26.11.2026";
+const VERSION = "1.6 · 26.11.2026";
 const LS_KEY = APP + "_daten";
 const LS_BACKUP_KEY = APP + "_letztesBackup";
 const DB_NAME = APP + "_db";
@@ -168,17 +173,42 @@ function tendenzNote(w){
 }
 const schnittBadge = w => w==null ? `<div class="badge t" style="color:var(--muted)">–</div>` : `<div class="badge t" style="color:${farbe(w)}">${tendenzNote(w)}<small>${fmt(w)}</small></div>`;
 const schnittGross = w => w==null ? `<div class="big" style="color:var(--muted)">–</div>` : `<div class="big-row"><div class="big" style="color:${farbe(w)}">${tendenzNote(w)}</div><div class="dez">${fmt(w)}</div></div>`;
+// Grün bis einschließlich 2-, rot ab 3+ (maßgeblich ist die angezeigte Tendenznote)
 function farbe(w){
-  if(w==null) return "var(--muted)";
-  if(w<1.5) return "var(--g1)"; if(w<2.5) return "var(--g2)"; if(w<3.5) return "var(--g3)";
-  if(w<4.5) return "var(--g4)"; if(w<5.5) return "var(--g5)"; return "var(--g6)";
+  if(w==null || isNaN(w)) return "var(--muted)";
+  return parseInt(tendenzNote(w),10) >= 3 ? "var(--rot)" : "var(--gruen)";
 }
+
+// ---------- Darstellung ----------
+const AKZENTE = {
+  blau:   {name:"Blau",   hell:["#2563eb","#e0eaff"], dunkel:["#5b8cff","#1e2a4a"]},
+  petrol: {name:"Petrol", hell:["#0f766e","#ccf0ea"], dunkel:["#2dd4bf","#123a36"], onDunkel:"#00201c"},
+  gruen:  {name:"Grün",   hell:["#15803d","#dcf3e3"], dunkel:["#4ade80","#143a22"], onDunkel:"#052e14"},
+  lila:   {name:"Lila",   hell:["#7c3aed","#ede4ff"], dunkel:["#a78bfa","#2c2147"]},
+  orange: {name:"Orange", hell:["#c2410c","#ffe8d9"], dunkel:["#fb923c","#3d2412"], onDunkel:"#2b1203"},
+  rosa:   {name:"Rosa",   hell:["#db2777","#fde2ef"], dunkel:["#f472b6","#3d1a2c"]},
+  graphit:{name:"Graphit",hell:["#374151","#e5e7eb"], dunkel:["#d1d5db","#2c2c2e"], onDunkel:"#111"}
+};
+const dunkelMQ = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+function designAnwenden(){
+  const d = (daten && daten.einstellungen.design) || {akzent:"blau", modus:"auto"};
+  const dunkel = d.modus==="dunkel" || (d.modus==="auto" && dunkelMQ && dunkelMQ.matches);
+  const root = document.documentElement;
+  root.classList.toggle("dunkel", dunkel);
+  const a = AKZENTE[d.akzent] || AKZENTE.blau;
+  const [farbe, soft] = dunkel ? a.dunkel : a.hell;
+  root.style.setProperty("--accent", farbe);
+  root.style.setProperty("--accent-soft", soft);
+  root.style.setProperty("--on-accent", dunkel && a.onDunkel ? a.onDunkel : "#fff");
+  const m = document.getElementById("meta-theme"); if(m) m.setAttribute("content", dunkel ? "#000000" : "#f2f2f7");
+}
+if(dunkelMQ){ const f = () => designAnwenden(); dunkelMQ.addEventListener ? dunkelMQ.addEventListener("change", f) : dunkelMQ.addListener(f); }
 
 // ---------- Datenmodell ----------
 function leereDaten(){
   return {
     app: APP, schemaVersion: SCHEMA, aktualisiert: new Date().toISOString(),
-    einstellungen: {kind:"", tendenz:DRITTEL, zeitraum: aktuellerZeitraum(), schuljahre:[{sj:aktuellesSJ(), klasse:"", stufe:null, zusatz:""}], eingerichtet:false},
+    einstellungen: {kind:"", tendenz:DRITTEL, zeitraum: aktuellerZeitraum(), schuljahre:[{sj:aktuellesSJ(), klasse:"", stufe:null, zusatz:""}], eingerichtet:false, design:{akzent:"blau", modus:"auto"}},
     faecher: STD_FAECHER.map(n => ({id:uid(), name:n, gewichte:{...STD_GEWICHTE}, ziel:null})),
     noten: []
   };
@@ -205,6 +235,7 @@ function migrieren(d){
     e.klasse = klasseText(e);
   });
   if(!d.einstellungen.eingerichtet) d.einstellungen.eingerichtet = d.einstellungen.schuljahre.some(e=>e.stufe) || d.noten.length>0;
+  d.einstellungen.design = Object.assign({akzent:"blau", modus:"auto"}, d.einstellungen.design||{});
   // v5: Drittel-Abstufung als Standard (alte Standardwerte 0,25 und 0,33 umstellen)
   if((d.schemaVersion||1) < 5 && [0.25,0.33].includes(Number(d.einstellungen.tendenz))) d.einstellungen.tendenz = DRITTEL;
   d.schemaVersion = SCHEMA;
@@ -423,54 +454,78 @@ function renderNeu(){
   <label>Note <span class="gewaehlt" id="f-gew">${formular.note?"gewählt: "+formular.note:""}</span></label><div class="grid" id="f-note">${NOTEN.map(x=>`<button type="button" data-v="${x}" class="${x===formular.note?"on":""}" aria-pressed="${x===formular.note}">${x}</button>`).join("")}</div>
   <label for="f-datum">Datum (optional, setzt Klasse und Halbjahr passend)</label><input type="date" id="f-datum" value="${formular.datum}">
   <label for="f-thema">Thema (optional)</label><input id="f-thema" value="${esc(formular.thema)}" placeholder="z. B. Bruchrechnung">
-  <button class="btn full" id="f-speichern">${n?"Änderung speichern":"Note speichern"}</button>`;
-  if(n) h += `<div class="btns" style="margin-top:8px"><button class="btn sec" onclick="abbrechen()">Abbrechen</button><button class="btn danger" onclick="loescheNote('${n.id}')">Löschen</button></div>`;
+  <div class="status ${n?"ok":""}" id="f-status">${n?"✓ Gespeichert. Jede Änderung wird sofort übernommen.":"Tippe auf eine Note, sie wird sofort gespeichert."}</div>
+  <div class="btns" id="f-aktionen" style="margin-top:8px;${n?"":"display:none"}">
+    <button class="btn" onclick="naechsteNote()">＋ Nächste Note</button>
+    <button class="btn sec" onclick="zumFach()">Zum Fach</button>
+  </div>
+  <button class="btn danger full" id="f-loeschen" style="${n?"":"display:none"}" onclick="loescheNote(bearbeiteId)">Diese Note löschen</button>`;
   $("#main").innerHTML = h;
-  $("#f-fach").onchange = e => formular.fachId = e.target.value;
-  $("#f-art").onclick = e => { const btn=e.target.closest("button"); if(!btn) return; formular.art=btn.dataset.v; [...e.currentTarget.children].forEach(b=>b.classList.toggle("on",b.dataset.v===formular.art)); };
+  $("#f-fach").onchange = e => { formular.fachId = e.target.value; autoSpeichern(); };
+  $("#f-art").onclick = e => { const btn=e.target.closest("button"); if(!btn) return; formular.art=btn.dataset.v; [...e.currentTarget.children].forEach(b=>b.classList.toggle("on",b.dataset.v===formular.art)); autoSpeichern(); };
   const waehle = (box, v) => [...box.children].forEach(b=>{ const on=b.dataset.v===v; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
-  $("#f-note").onclick = e => { const btn=e.target.closest("button"); if(!btn) return; formular.note=btn.dataset.v; waehle(e.currentTarget, formular.note); $("#f-gew").textContent="gewählt: "+formular.note; };
+  $("#f-note").onclick = e => { const btn=e.target.closest("button"); if(!btn) return; formular.note=btn.dataset.v; waehle(e.currentTarget, formular.note); $("#f-gew").textContent="gewählt: "+formular.note; autoSpeichern(); };
   const datumPruefen = () => { if(formular.datum && zeitraumAusDatum(formular.datum) !== formular.sj+"-"+formular.hj){ formular.datum=""; $("#f-datum").value=""; } };
-  $("#f-hj").onclick = e => { const btn=e.target.closest("button"); if(!btn) return; formular.hj=btn.dataset.v; waehle(e.currentTarget, formular.hj); datumPruefen(); };
-  $("#f-sj").onchange = e => { formular.sj = e.target.value; datumPruefen(); };
+  $("#f-hj").onclick = e => { const btn=e.target.closest("button"); if(!btn) return; formular.hj=btn.dataset.v; waehle(e.currentTarget, formular.hj); datumPruefen(); autoSpeichern(); };
+  $("#f-sj").onchange = e => { formular.sj = e.target.value; datumPruefen(); autoSpeichern(); };
   $("#f-datum").onchange = e => {
-    formular.datum = e.target.value; if(!formular.datum) return;
+    formular.datum = e.target.value; if(!formular.datum){ autoSpeichern(); return; }
     const [sj, hj] = zeitraumAusDatum(formular.datum).split("-");
     if(!daten.einstellungen.schuljahre.some(x=>x.sj===sj)){
       const ref = daten.einstellungen.schuljahre.find(x=>x.stufe);
       const stufe = ref ? ref.stufe + (parseInt(sj,10)-parseInt(ref.sj,10)) : null;
       const e = neueKlasse(sj, stufe, ref ? ref.zusatz : ""); speichern(); toast(sjLabel(e)+" angelegt");
     }
-    formular.sj = sj; formular.hj = hj; renderNeu();
+    formular.sj = sj; formular.hj = hj; autoSpeichern(); renderNeu();
   };
-  $("#f-thema").oninput = e => formular.thema = e.target.value;
-  $("#f-speichern").onclick = speichereNote;
+  $("#f-thema").oninput = e => { formular.thema = e.target.value; autoSpeichern(true); };
 }
 
-function speichereNote(){
-  if(!formular.note){ toast("Bitte eine Note wählen"); return; }
+let speicherTimer = null;
+function autoSpeichern(leise){
+  if(!formular.note) return;               // ohne Note gibt es noch nichts zu speichern
   const zr = formular.sj+"-"+formular.hj;
   const eintrag = {fachId:formular.fachId, art:formular.art, note:formular.note, datum:formular.datum||"", thema:formular.thema.trim(), zeitraum:zr};
-  if(bearbeiteId){
-    const n = daten.noten.find(x=>x.id===bearbeiteId);
-    Object.assign(n, eintrag);
-  } else {
-    daten.noten.push({id:uid(), ...eintrag});
-  }
-  // Ansicht auf das Halbjahr der Note umstellen, falls sie sonst nicht sichtbar wäre
+  const neu = !bearbeiteId;
+  if(neu){ bearbeiteId = uid(); daten.noten.push({id:bearbeiteId, ...eintrag}); }
+  else Object.assign(daten.noten.find(x=>x.id===bearbeiteId) || {}, eintrag);
+  // Kopfauswahl auf das Halbjahr der Note stellen, falls sie sonst nicht sichtbar wäre
   const akt = daten.einstellungen.zeitraum;
-  if(!(akt===zr || (hjVon(akt)==="J" && sjVon(akt)===formular.sj))) daten.einstellungen.zeitraum = zr;
-  speichern();
-  const fachId = formular.fachId;
-  toast(bearbeiteId ? "Geändert" : "Gespeichert");
-  bearbeiteId = null;
-  formular = neuesFormular(fachId, formular.art);
-  ansicht = {typ:"fach", id:fachId}; render();
+  if(!(akt===zr || (hjVon(akt)==="J" && sjVon(akt)===formular.sj))){ daten.einstellungen.zeitraum = zr; zeitraumAuswahl(); }
+  // Beim Tippen im Thema nicht bei jedem Buchstaben schreiben
+  clearTimeout(speicherTimer);
+  if(leise) speicherTimer = setTimeout(speichern, 400); else speichern();
+  if($("#f-gew")) $("#f-gew").textContent = "gewählt: "+formular.note+" · ✓ gespeichert";
+  const st = $("#f-status");
+  if(st){ st.className = "status ok"; st.textContent = "✓ Gespeichert. Jede Änderung wird sofort übernommen."; }
+  if(neu){
+    if($("#f-aktionen")) $("#f-aktionen").style.display = "";
+    if($("#f-loeschen")) $("#f-loeschen").style.display = "";
+    const h2 = document.querySelector("#main h2"); if(h2) h2.textContent = "Note bearbeiten";
+    toast("Gespeichert");
+  }
+}
+function naechsteNote(){
+  clearTimeout(speicherTimer); speichern();
+  const alt = formular; bearbeiteId = null;
+  formular = Object.assign(neuesFormular(alt.fachId, alt.art), {sj:alt.sj, hj:alt.hj, datum:alt.datum});
+  renderNeu(); window.scrollTo(0,0);
+}
+function zumFach(){
+  clearTimeout(speicherTimer); speichern();
+  const id = formular.fachId; bearbeiteId = null; formular = neuesFormular(id, formular.art);
+  ansicht = {typ:"fach", id}; render();
 }
 
 function renderEinstellungen(){
   const letzt = localStorage.getItem(LS_BACKUP_KEY);
-  let h = `<h2>Allgemein</h2>
+  const ds = daten.einstellungen.design;
+  let h = `<h2>Darstellung</h2>
+  <label>Hell oder dunkel</label>
+  <div class="seg" id="d-modus">${[["auto","Wie iPhone"],["hell","Hell"],["dunkel","Dunkel"]].map(([v,t])=>`<button type="button" data-v="${v}" class="${ds.modus===v?"on":""}">${t}</button>`).join("")}</div>
+  <label>Akzentfarbe <span class="gewaehlt" id="d-name">${AKZENTE[ds.akzent].name}</span></label>
+  <div class="swatches" id="d-akzent">${Object.entries(AKZENTE).map(([k,a])=>`<button type="button" class="swatch ${ds.akzent===k?"on":""}" data-v="${k}" aria-label="${a.name}" style="background:${a.hell[0]}"></button>`).join("")}</div>
+  <h2>Allgemein</h2>
   <label for="e-kind">Name des Kindes (optional, wird nur auf diesem Gerät gespeichert)</label>
   <input id="e-kind" value="${esc(daten.einstellungen.kind)}">
   <label for="e-tend">Wert für Tendenz (+ / −)</label>
@@ -510,36 +565,40 @@ function renderEinstellungen(){
   <div class="muted">Alle Daten bleiben auf diesem Gerät. Die App sendet nichts an Server. Bitte nur in der App vom Home-Bildschirm arbeiten, der normale Safari-Tab hat einen eigenen Speicher.</div></div>
   <button class="btn danger full" onclick="allesLoeschen()">Alle Noten löschen</button>`;
   $("#main").innerHTML = h;
-  $("#e-kind").onchange = e => { daten.einstellungen.kind = e.target.value; speichern(); render(); };
+  $("#e-kind").oninput = e => { daten.einstellungen.kind = e.target.value; clearTimeout(speicherTimer); speicherTimer = setTimeout(speichern, 400); $("#title").textContent = e.target.value.trim() || "Notenblick"; };
   document.querySelectorAll("select.kl-stufe, select.kl-zusatz").forEach(sel => sel.onchange = () => {
     const e = daten.einstellungen.schuljahre.find(x=>x.sj===sel.dataset.sj);
     if(sel.classList.contains("kl-stufe")) e.stufe = sel.value ? +sel.value : null; else e.zusatz = sel.value;
     e.klasse = klasseText(e); if(e.stufe) daten.einstellungen.eingerichtet = true;
     speichern(); toast("Gespeichert"); render();
   });
+  $("#d-modus").onclick = e => { const b=e.target.closest("button"); if(!b) return; ds.modus=b.dataset.v; speichern(); designAnwenden(); [...e.currentTarget.children].forEach(x=>x.classList.toggle("on",x===b)); };
+  $("#d-akzent").onclick = e => { const b=e.target.closest("button"); if(!b) return; ds.akzent=b.dataset.v; speichern(); designAnwenden(); [...e.currentTarget.children].forEach(x=>x.classList.toggle("on",x===b)); $("#d-name").textContent=AKZENTE[ds.akzent].name; };
   $("#e-tend").onchange = e => { daten.einstellungen.tendenz = [DRITTEL,0.25,0.5][+e.target.value]; speichern(); toast("Gespeichert"); };
   $("#import-datei").onchange = async e => { const f=e.target.files[0]; if(!f) return; importieren(await f.text()); e.target.value=""; };
 }
 
 function fachBearbeiten(id){
-  const f = id ? daten.faecher.find(x=>x.id===id) : {id:null, name:"", gewichte:{...STD_GEWICHTE}};
+  if(!id){ const f={id:uid(), name:"Neues Fach", gewichte:{...STD_GEWICHTE}, ziel:null}; daten.faecher.push(f); speichern(); renderEinstellungen(); return fachBearbeiten(f.id); }
+  const f = daten.faecher.find(x=>x.id===id); if(!f) return;
   const el = $("#fach-editor");
-  el.innerHTML = `<div class="card"><b>${id?"Fach bearbeiten":"Neues Fach"}</b>
+  el.innerHTML = `<div class="card"><b>Fach bearbeiten</b>
     <label for="fe-name">Name</label><input id="fe-name" value="${esc(f.name)}">
     <label>Gewichtung in Prozent</label>
     ${ARTEN.map(a=>`<div class="w-row"><span>${a.name}</span><input type="number" inputmode="numeric" min="0" max="100" id="fe-${a.id}" value="${f.gewichte[a.id]}"></div>`).join("")}
     <div class="muted small" id="fe-summe"></div>
-    <div class="btns" style="margin-top:10px"><button class="btn" id="fe-ok">Speichern</button><button class="btn sec" onclick="$('#fach-editor').innerHTML=''">Abbrechen</button></div>
-    ${id?`<button class="btn danger full" onclick="fachLoeschen('${id}')">Fach löschen</button>`:""}</div>`;
+    <div class="status ok">✓ Änderungen werden sofort gespeichert.</div>
+    <button class="btn full" onclick="renderEinstellungen()">Fertig</button>
+    <button class="btn danger full" onclick="fachLoeschen('${id}')">Fach löschen</button></div>`;
   const summe = () => { const s=ARTEN.reduce((t,a)=>t+(Number($("#fe-"+a.id).value)||0),0); $("#fe-summe").textContent = "Summe: "+s+" %"+(s!==100?" (wird anteilig umgerechnet)":""); };
-  ARTEN.forEach(a=>$("#fe-"+a.id).oninput=summe); summe();
-  $("#fe-ok").onclick = () => {
-    const name = $("#fe-name").value.trim(); if(!name){ toast("Bitte einen Namen eingeben"); return; }
-    const g = {}; ARTEN.forEach(a=>g[a.id]=Math.max(0,Number($("#fe-"+a.id).value)||0));
-    if(id){ f.name=name; f.gewichte=g; } else daten.faecher.push({id:uid(), name, gewichte:g});
-    speichern(); toast("Gespeichert"); renderEinstellungen();
+  const sichern = () => {
+    const name = $("#fe-name").value.trim(); if(name) f.name = name;
+    ARTEN.forEach(a=>f.gewichte[a.id]=Math.max(0,Number($("#fe-"+a.id).value)||0));
+    clearTimeout(speicherTimer); speicherTimer = setTimeout(speichern, 300); summe();
   };
+  $("#fe-name").oninput = sichern; ARTEN.forEach(a=>$("#fe-"+a.id).oninput=sichern); summe();
   el.scrollIntoView({behavior:"smooth"});
+  if(f.name==="Neues Fach"){ $("#fe-name").focus(); $("#fe-name").select(); }
 }
 function neueKlasse(sj, stufe, zusatz){
   const e = {sj, stufe: stufe && stufe>=5 && stufe<=13 ? stufe : null, zusatz: zusatz||""}; e.klasse = klasseText(e);
@@ -668,9 +727,8 @@ function bearbeite(nid){
   bearbeiteId = nid; formular = {fachId:n.fachId, art:n.art, note:n.note, datum:n.datum||"", thema:n.thema||"", sj:sjVon(n.zeitraum), hj:hjVon(n.zeitraum)};
   ansicht=null; tab="neu"; render();
 }
-function abbrechen(){ const id=formular.fachId; bearbeiteId=null; formular=neuesFormular(id); ansicht={typ:"fach", id}; render(); }
 function loescheNote(nid){
-  if(!confirm("Diese Note löschen?")) return;
+  if(!nid || !confirm("Diese Note löschen?")) return;
   daten.noten = daten.noten.filter(n=>n.id!==nid); speichern();
   const id = formular.fachId; bearbeiteId=null; formular=neuesFormular(id);
   toast("Gelöscht"); ansicht={typ:"fach", id}; render();
@@ -681,7 +739,7 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
 });
 $("#zeitraum").onchange = e => { daten.einstellungen.zeitraum = e.target.value; speichern(); render(); };
 
-laden().then(render);
+laden().then(()=>{ designAnwenden(); render(); });
 </script>
 </body>
 </html>
