@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Noten">
+<meta name="apple-mobile-web-app-title" content="Notenblick">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAB30lEQVR42u3c2xGCMBRF0UvGEmwBG8OyrMwWsAgbcBw/JMlh1irAR9zeoCjLuu0FnzRLgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAH4kAciANxgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAHc7oMvO/n4+oF+MXt/hpyv0v/S01qIqWSpowgnVev3+SQRdwIacowQkbGoYzQVfVRlnFxGBu5a3vsAaky/nU4+WUljzs4ta0gDqaKw56SfuRhciAOxIE4EAfiQByIA3EgDsQB4kAciANxIA7Kf2Ur7neaJgeIA3EgDsSBOBAH4kAciANxgDgQB+KgnLIvPwAwORAH4kAciANxIA4QB+JAHIgDcSAOxEE5ZV9Oi5sciAPEgTgQB+JAHIgDcSAOxIE4QByIA3EgDsSBOBAH4kAciANxgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAH4iDXsm77QTftCrI18fV9B0+Ogx4x3dbZtoI4mC0OO0vuntJjcugjd21tKwyNw/AIXdV2mmeijAr6Eqx8Mxb+Nmsnfm7KCJscpkjQO2pkHPi0gjgQB+IAcSAOxIE4EAfiQByIA3EgDsQB4kAciANxIA7EgTgQB+JAHCAOxIE4EAfiYBJv5jVO7dF8cbMAAAAASUVORK5CYII=">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAB30lEQVR42u3c2xGCMBRF0UvGEmwBG8OyrMwWsAgbcBw/JMlh1irAR9zeoCjLuu0FnzRLgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAH4kAciANxgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAHc7oMvO/n4+oF+MXt/hpyv0v/S01qIqWSpowgnVev3+SQRdwIacowQkbGoYzQVfVRlnFxGBu5a3vsAaky/nU4+WUljzs4ta0gDqaKw56SfuRhciAOxIE4EAfiQByIA3EgDsQB4kAciANxIA7Kf2Ur7neaJgeIA3EgDsSBOBAH4kAciANxgDgQB+KgnLIvPwAwORAH4kAciANxIA4QB+JAHIgDcSAOxEE5ZV9Oi5sciAPEgTgQB+JAHIgDcSAOxIE4QByIA3EgDsSBOBAH4kAciANxgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAH4iDXsm77QTftCrI18fV9B0+Ogx4x3dbZtoI4mC0OO0vuntJjcugjd21tKwyNw/AIXdV2mmeijAr6Eqx8Mxb+Nmsnfm7KCJscpkjQO2pkHPi0gjgQB+IAcSAOxIE4EAfiQByIA3EgDsQB4kAciANxIA7EgTgQB+JAHCAOxIE4EAfiYBJv5jVO7dF8cbMAAAAASUVORK5CYII=">
-<title>Noten</title>
+<title>Notenblick</title>
 <style>
 :root{
   --bg:#f2f2f7;--card:#fff;--text:#1c1c1e;--muted:#6e6e73;--line:#e5e5ea;
@@ -47,6 +47,10 @@ nav button.on{color:var(--accent)}
 .item .sub{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tap{cursor:pointer}
 .badge{min-width:52px;text-align:center;font-weight:700;font-size:18px;padding:6px 8px;border-radius:10px;background:var(--accent-soft)}
+.badge.t{min-width:64px;padding:4px 8px;line-height:1.1}
+.badge.t small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.big-row{display:flex;align-items:baseline;gap:12px}
+.big-row .dez{font-size:20px;font-weight:600;color:var(--muted)}
 .chev{color:var(--muted)}
 .big{font-size:44px;font-weight:800;line-height:1}
 .sel{font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);max-width:55%}
@@ -83,7 +87,7 @@ h2{font-size:20px;margin:22px 0 4px}
 </style>
 </head>
 <body>
-<header><div class="row"><h1 id="title">Noten</h1><select id="zeitraum" class="sel" aria-label="Halbjahr"></select></div></header>
+<header><div class="row"><h1 id="title">Notenblick</h1><select id="zeitraum" class="sel" aria-label="Halbjahr"></select></div></header>
 <main id="main"></main>
 <nav>
   <button data-tab="uebersicht" class="on"><span class="ic">▦</span>Übersicht</button>
@@ -94,11 +98,11 @@ h2{font-size:20px;margin:22px 0 4px}
 <script>
 "use strict";
 const APP = "noten";
-const VERSION = "1.3 · 26.11.2026";
+const VERSION = "1.4 · 26.11.2026";
 const LS_KEY = APP + "_daten";
 const LS_BACKUP_KEY = APP + "_letztesBackup";
 const DB_NAME = APP + "_db";
-const SCHEMA = 4;
+const SCHEMA = 5;
 
 const ARTEN = [
   {id:"ka", name:"Klassenarbeit", kurz:"KA"},
@@ -149,12 +153,21 @@ function zeitraumAusDatum(iso){
 function vorherigesSJ(sj){ const y=parseInt(sj,10)-1; return `${y}/${String((y+1)%100).padStart(2,"0")}`; }
 
 function notenWert(n){
-  const tend = Number(daten.einstellungen.tendenz) || 0.25;
+  const tend = Number(daten.einstellungen.tendenz) || DRITTEL;
   const basis = parseInt(n,10);
   if(n.endsWith("+")) return basis - tend;
   if(n.endsWith("-")) return basis + tend;
   return basis;
 }
+const DRITTEL = 1/3;
+function tendenzNote(w){
+  if(w==null || isNaN(w)) return "–";
+  let beste = NOTEN[0], abst = Infinity;
+  for(const n of NOTEN){ const d = Math.abs(notenWert(n) - w); if(d < abst - 1e-9){ abst = d; beste = n; } }
+  return beste;
+}
+const schnittBadge = w => w==null ? `<div class="badge t" style="color:var(--muted)">–</div>` : `<div class="badge t" style="color:${farbe(w)}">${tendenzNote(w)}<small>${fmt(w)}</small></div>`;
+const schnittGross = w => w==null ? `<div class="big" style="color:var(--muted)">–</div>` : `<div class="big-row"><div class="big" style="color:${farbe(w)}">${tendenzNote(w)}</div><div class="dez">${fmt(w)}</div></div>`;
 function farbe(w){
   if(w==null) return "var(--muted)";
   if(w<1.5) return "var(--g1)"; if(w<2.5) return "var(--g2)"; if(w<3.5) return "var(--g3)";
@@ -165,7 +178,7 @@ function farbe(w){
 function leereDaten(){
   return {
     app: APP, schemaVersion: SCHEMA, aktualisiert: new Date().toISOString(),
-    einstellungen: {kind:"", tendenz:0.25, zeitraum: aktuellerZeitraum(), schuljahre:[{sj:aktuellesSJ(), klasse:"", stufe:null, zusatz:""}], eingerichtet:false},
+    einstellungen: {kind:"", tendenz:DRITTEL, zeitraum: aktuellerZeitraum(), schuljahre:[{sj:aktuellesSJ(), klasse:"", stufe:null, zusatz:""}], eingerichtet:false},
     faecher: STD_FAECHER.map(n => ({id:uid(), name:n, gewichte:{...STD_GEWICHTE}, ziel:null})),
     noten: []
   };
@@ -173,7 +186,7 @@ function leereDaten(){
 function migrieren(d){
   if(!d || typeof d!=="object") return null;
   if(d.app !== APP) return null;
-  d.einstellungen = Object.assign({kind:"", tendenz:0.25, zeitraum: aktuellerZeitraum()}, d.einstellungen||{});
+  d.einstellungen = Object.assign({kind:"", tendenz:DRITTEL, zeitraum: aktuellerZeitraum()}, d.einstellungen||{});
   d.faecher = Array.isArray(d.faecher) ? d.faecher : [];
   d.faecher.forEach(f => f.gewichte = Object.assign({...STD_GEWICHTE}, f.gewichte||{}));
   d.noten = Array.isArray(d.noten) ? d.noten : [];
@@ -192,6 +205,8 @@ function migrieren(d){
     e.klasse = klasseText(e);
   });
   if(!d.einstellungen.eingerichtet) d.einstellungen.eingerichtet = d.einstellungen.schuljahre.some(e=>e.stufe) || d.noten.length>0;
+  // v5: Drittel-Abstufung als Standard (alte Standardwerte 0,25 und 0,33 umstellen)
+  if((d.schemaVersion||1) < 5 && [0.25,0.33].includes(Number(d.einstellungen.tendenz))) d.einstellungen.tendenz = DRITTEL;
   d.schemaVersion = SCHEMA;
   return d;
 }
@@ -294,7 +309,7 @@ function render(){
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.tab===tab && !ansicht));
   zeitraumAuswahl();
   const kind = daten.einstellungen.kind.trim();
-  $("#title").textContent = kind ? kind : "Noten";
+  $("#title").textContent = kind ? kind : "Notenblick";
   if(!daten.einstellungen.eingerichtet) return renderEinrichtung();
   if(ansicht && ansicht.typ==="fach") return renderFach(ansicht.id);
   if(tab==="uebersicht") renderUebersicht();
@@ -329,7 +344,7 @@ function renderUebersicht(){
   const gesamt = mitNote.length ? mitNote.reduce((s,z)=>s+z.schnitt,0)/mitNote.length : null;
   let h = backupHinweis();
   h += `<div class="card"><div class="muted small">Gesamtdurchschnitt ${zeitraumText(daten.einstellungen.zeitraum)}</div>
-        <div class="big" style="color:${farbe(gesamt)}">${fmt(gesamt)}</div>
+        ${schnittGross(gesamt)}
         <div class="muted small">${liste.length} Noten in ${mitNote.length} Fächern</div></div>`;
   if(!daten.faecher.length) h += `<div class="empty">Noch keine Fächer. Lege sie in den Einstellungen an.</div>`;
   else{
@@ -337,7 +352,7 @@ function renderUebersicht(){
       <div class="item tap" onclick="zeigeFach('${z.f.id}')">
         <div class="grow"><div class="title">${esc(z.f.name)}</div>
         <div class="sub">${z.anzahl ? z.anzahl+" Note"+(z.anzahl>1?"n":"")+" · "+ARTEN.filter(a=>z.proArt[a.id]).map(a=>a.kurz+" "+fmt(z.proArt[a.id].schnitt)).join(" · ") : "noch keine Noten"}</div></div>
-        <div class="badge" style="color:${farbe(z.schnitt)}">${fmt(z.schnitt)}</div><span class="chev">›</span>
+        ${schnittBadge(z.schnitt)}<span class="chev">›</span>
       </div>`).join("") + `</div>`;
   }
   $("#main").innerHTML = h;
@@ -351,7 +366,7 @@ function renderFach(id){
   const nf = liste.filter(n=>n.fachId===id).sort((a,b)=>(b.datum||"").localeCompare(a.datum||""));
   let h = `<button class="back" onclick="zurueck()">‹ Übersicht</button>
     <div class="card"><div class="muted small">${esc(f.name)} · ${zeitraumText(daten.einstellungen.zeitraum)}</div>
-    <div class="big" style="color:${farbe(s.schnitt)}">${fmt(s.schnitt)}</div></div>`;
+    ${schnittGross(s.schnitt)}</div>`;
   h += `<div class="card">` + ARTEN.map(a=>{
     const p=s.proArt[a.id];
     return `<div class="w-row"><span>${a.name}<div class="muted small">${p?p.anzahl+"× · Schnitt "+fmt(p.schnitt):"keine Note"}</div></span><b>${f.gewichte[a.id]} %</b></div>`;
@@ -459,7 +474,8 @@ function renderEinstellungen(){
   <label for="e-kind">Name des Kindes (optional, wird nur auf diesem Gerät gespeichert)</label>
   <input id="e-kind" value="${esc(daten.einstellungen.kind)}">
   <label for="e-tend">Wert für Tendenz (+ / −)</label>
-  <select id="e-tend">${[[0.25,"0,25 (2+ = 1,75)"],[0.3,"0,3 (2+ = 1,7)"],[0.33,"0,33 (2+ = 1,67)"],[0.5,"0,5 (2+ = 1,5)"]].map(([v,t])=>`<option value="${v}" ${Number(daten.einstellungen.tendenz)===v?"selected":""}>${t}</option>`).join("")}</select>
+  <select id="e-tend">${[[DRITTEL,"⅓ (2+ = 1,67 · 2- = 2,33)"],[0.25,"0,25 (2+ = 1,75 · 2- = 2,25)"],[0.5,"0,5 (2+ = 1,5 · 2- = 2,5)"]].map(([v,t],i)=>`<option value="${i}" ${Math.abs(Number(daten.einstellungen.tendenz)-v)<1e-6?"selected":""}>${t}</option>`).join("")}</select>
+  <div class="muted small" style="margin-top:6px">Bei ⅓ gilt für die Anzeige der Tendenz: bis 1,83 → 2+, bis 2,16 → 2, bis 2,49 → 2-.</div>
 
   <h2>Klassen</h2>
   <div class="muted small">Zu jedem Schuljahr gehört eine Klasse. Frühere Klassen kannst du jederzeit ergänzen und dort Noten nachtragen.</div>
@@ -501,7 +517,7 @@ function renderEinstellungen(){
     e.klasse = klasseText(e); if(e.stufe) daten.einstellungen.eingerichtet = true;
     speichern(); toast("Gespeichert"); render();
   });
-  $("#e-tend").onchange = e => { daten.einstellungen.tendenz = Number(e.target.value); speichern(); toast("Gespeichert"); };
+  $("#e-tend").onchange = e => { daten.einstellungen.tendenz = [DRITTEL,0.25,0.5][+e.target.value]; speichern(); toast("Gespeichert"); };
   $("#import-datei").onchange = async e => { const f=e.target.files[0]; if(!f) return; importieren(await f.text()); e.target.value=""; };
 }
 
@@ -632,7 +648,7 @@ function importTextZeigen(){
 function importieren(text){
   let obj;
   try{ obj = JSON.parse(text.trim()); }catch(e){ alert("Das ist kein gültiges Backup (kein JSON)."); return; }
-  if(!obj || obj.app !== APP){ alert("Dieses Backup gehört nicht zur Noten-App."); return; }
+  if(!obj || obj.app !== APP){ alert("Dieses Backup gehört nicht zu Notenblick."); return; }
   const neu = migrieren(obj);
   if(!confirm(`Backup vom ${datumDE((neu.aktualisiert||"").slice(0,10))} mit ${neu.noten.length} Noten laden? Die aktuellen Daten werden ersetzt.`)) return;
   daten = neu; speichern(); toast("Wiederhergestellt"); tab="uebersicht"; ansicht=null; render();
