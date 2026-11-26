@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Noten">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAB30lEQVR42u3c2xGCMBRF0UvGEmwBG8OyrMwWsAgbcBw/JMlh1irAR9zeoCjLuu0FnzRLgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAH4kAciANxgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAHc7oMvO/n4+oF+MXt/hpyv0v/S01qIqWSpowgnVev3+SQRdwIacowQkbGoYzQVfVRlnFxGBu5a3vsAaky/nU4+WUljzs4ta0gDqaKw56SfuRhciAOxIE4EAfiQByIA3EgDsQB4kAciANxIA7Kf2Ur7neaJgeIA3EgDsSBOBAH4kAciANxgDgQB+KgnLIvPwAwORAH4kAciANxIA4QB+JAHIgDcSAOxEE5ZV9Oi5sciAPEgTgQB+JAHIgDcSAOxIE4QByIA3EgDsSBOBAH4kAciANxgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAH4iDXsm77QTftCrI18fV9B0+Ogx4x3dbZtoI4mC0OO0vuntJjcugjd21tKwyNw/AIXdV2mmeijAr6Eqx8Mxb+Nmsnfm7KCJscpkjQO2pkHPi0gjgQB+IAcSAOxIE4EAfiQByIA3EgDsQB4kAciANxIA7EgTgQB+JAHCAOxIE4EAfiYBJv5jVO7dF8cbMAAAAASUVORK5CYII=">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAB30lEQVR42u3c2xGCMBRF0UvGEmwBG8OyrMwWsAgbcBw/JMlh1irAR9zeoCjLuu0FnzRLgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAH4kAciANxgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAHc7oMvO/n4+oF+MXt/hpyv0v/S01qIqWSpowgnVev3+SQRdwIacowQkbGoYzQVfVRlnFxGBu5a3vsAaky/nU4+WUljzs4ta0gDqaKw56SfuRhciAOxIE4EAfiQByIA3EgDsQB4kAciANxIA7Kf2Ur7neaJgeIA3EgDsSBOBAH4kAciANxgDgQB+KgnLIvPwAwORAH4kAciANxIA4QB+JAHIgDcSAOxEE5ZV9Oi5sciAPEgTgQB+JAHIgDcSAOxIE4QByIA3EgDsSBOBAH4kAciANxgDgQB+JAHIgDcSAOxIE4EAeIA3EgDsSBOBAH4iDXsm77QTftCrI18fV9B0+Ogx4x3dbZtoI4mC0OO0vuntJjcugjd21tKwyNw/AIXdV2mmeijAr6Eqx8Mxb+Nmsnfm7KCJscpkjQO2pkHPi0gjgQB+IAcSAOxIE4EAfiQByIA3EgDsQB4kAciANxIA7EgTgQB+JAHCAOxIE4EAfiYBJv5jVO7dF8cbMAAAAASUVORK5CYII=">
+<title>Noten</title>
+<style>
+:root{
+  --bg:#f2f2f7;--card:#fff;--text:#1c1c1e;--muted:#6e6e73;--line:#e5e5ea;
+  --accent:#2563eb;--accent-soft:#e0eaff;--danger:#d92d20;
+  --g1:#15803d;--g2:#4d9a2a;--g3:#a16207;--g4:#c2410c;--g5:#b91c1c;--g6:#7f1d1d;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#000;--card:#1c1c1e;--text:#f2f2f7;--muted:#98989f;--line:#2c2c2e;
+  --accent:#5b8cff;--accent-soft:#1e2a4a;--danger:#ff6b5e;
+  --g1:#4ade80;--g2:#a3e635;--g3:#facc15;--g4:#fb923c;--g5:#f87171;--g6:#fca5a5;}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.35}
+header{position:sticky;top:0;z-index:5;background:var(--bg);
+  padding:calc(env(safe-area-inset-top) + 10px) calc(16px + env(safe-area-inset-right)) 8px calc(16px + env(safe-area-inset-left))}
+header .row{display:flex;align-items:center;gap:8px}
+header h1{font-size:28px;margin:0;flex:1;font-weight:700}
+main{padding:0 calc(16px + env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;min-height:56px;border:0;background:none;color:var(--muted);font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button .ic{font-size:22px;line-height:1}
+nav button.on{color:var(--accent)}
+.card{background:var(--card);border-radius:14px;padding:14px;margin:12px 0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.list{background:var(--card);border-radius:14px;margin:12px 0;overflow:hidden}
+.item{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:52px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .grow{flex:1;min-width:0}
+.item .title{font-weight:600}
+.item .sub{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tap{cursor:pointer}
+.badge{min-width:52px;text-align:center;font-weight:700;font-size:18px;padding:6px 8px;border-radius:10px;background:var(--accent-soft)}
+.chev{color:var(--muted)}
+.big{font-size:44px;font-weight:800;line-height:1}
+.sel{font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);max-width:55%}
+label{display:block;font-size:14px;color:var(--muted);margin:14px 0 6px}
+input,select,textarea{width:100%;font-size:16px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-family:inherit}
+textarea{min-height:120px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:12px;border:0;font-size:16px;font-weight:600;background:var(--accent);color:#fff;cursor:pointer}
+.btn.sec{background:var(--accent-soft);color:var(--accent)}
+.btn.danger{background:none;color:var(--danger)}
+.btn.full{width:100%;margin-top:10px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns .btn{flex:1}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto;min-width:64px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:15px}
+.seg button.on{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.grid button{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:18px;font-weight:600}
+.grid button.on{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;box-shadow:0 0 0 3px var(--accent-soft);transform:scale(1.06)}
+.grid button{transition:transform .1s}
+.gewaehlt{float:right;font-weight:700;color:var(--accent)}
+.hint{background:var(--accent-soft);color:var(--text);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+.hint.warn{background:#fff4e5;color:#7a4b00}
+@media (prefers-color-scheme: dark){.hint.warn{background:#3a2a10;color:#ffd48a}}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+.w-row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.w-row span{flex:1}
+.w-row input{width:90px;text-align:right}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--accent)}
+h2{font-size:20px;margin:22px 0 4px}
+.back{border:0;background:none;color:var(--accent);font-size:17px;padding:8px 0;min-height:44px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom));background:#323232;color:#fff;padding:10px 16px;border-radius:20px;font-size:15px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header><div class="row"><h1 id="title">Noten</h1><select id="zeitraum" class="sel" aria-label="Halbjahr"></select></div></header>
+<main id="main"></main>
+<nav>
+  <button data-tab="uebersicht" class="on"><span class="ic">▦</span>Übersicht</button>
+  <button data-tab="neu"><span class="ic">＋</span>Neue Note</button>
+  <button data-tab="einstellungen"><span class="ic">⚙︎</span>Einstellungen</button>
+</nav>
+<div id="toast" class="toast"></div>
+<script>
+"use strict";
+const APP = "noten";
+const VERSION = "1.3 · 26.11.2026";
+const LS_KEY = APP + "_daten";
+const LS_BACKUP_KEY = APP + "_letztesBackup";
+const DB_NAME = APP + "_db";
+const SCHEMA = 4;
+
+const ARTEN = [
+  {id:"ka", name:"Klassenarbeit", kurz:"KA"},
+  {id:"test", name:"Test / Lernkontrolle", kurz:"Test"},
+  {id:"muendlich", name:"Mündlich / Mitarbeit", kurz:"Mdl."},
+  {id:"referat", name:"Referat / Projekt / HÜ", kurz:"Ref."}
+];
+const STD_GEWICHTE = {ka:50, test:20, muendlich:20, referat:10};
+const STD_FAECHER = ["Deutsch","Mathematik","Englisch","Biologie","Geschichte","Erdkunde","Physik","Kunst","Musik","Sport","Religion / Ethik"];
+const NOTEN = ["1+","1","1-","2+","2","2-","3+","3","3-","4+","4","4-","5+","5","5-","6"];
+
+// ---------- Hilfen ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const heute = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const datumDE = iso => { if(!iso) return ""; const [y,m,d]=iso.split("-"); return `${d}.${m}.${y}`; };
+const fmt = n => n==null || isNaN(n) ? "–" : n.toFixed(2).replace(".",",");
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove("show"),2000); }
+
+function aktuellerZeitraum(){
+  const d=new Date(), y=d.getFullYear(), m=d.getMonth()+1;
+  // Schuljahr ab August; 1. Halbjahr Aug–Jan, 2. Halbjahr Feb–Jul
+  const sj = m>=8 ? y : y-1;
+  const hj = (m>=8 || m===1) ? 1 : 2;
+  return `${sj}/${String((sj+1)%100).padStart(2,"0")}-${hj}`;
+}
+const sjVon = z => z.split("-")[0];
+const hjVon = z => z.split("-")[1];
+const aktuellesSJ = () => sjVon(aktuellerZeitraum());
+const STUFEN = [5,6,7,8,9,10,11,12,13];
+const ZUSAETZE = ["","a","b","c","d","e","f","g"];
+const klasseText = e => e && e.stufe ? String(e.stufe)+(e.zusatz||"") : "";
+function klasseVon(sj){ return klasseText((daten.einstellungen.schuljahre||[]).find(x=>x.sj===sj)); }
+const sjLabel = e => klasseText(e) ? `Klasse ${klasseText(e)} (${e.sj})` : `Schuljahr ${e.sj}`;
+function sjVerschieben(sj, d){ const y=parseInt(sj,10)+d; return `${y}/${String((y+1)%100).padStart(2,"0")}`; }
+function zeitraumText(z, kurz){
+  const sj=sjVon(z), hj=hjVon(z), kl=klasseVon(sj);
+  const teil = hj==="J" ? "ganzes Jahr" : hj+". Hj.";
+  if(kurz) return (kl ? "Kl. "+kl : sj)+" · "+teil;
+  return (kl ? "Klasse "+kl+" · " : "") + teil + " " + sj;
+}
+function zeitraumAusDatum(iso){
+  const [y,m] = iso.split("-").map(Number);
+  const sjJahr = m>=8 ? y : y-1;
+  return `${sjJahr}/${String((sjJahr+1)%100).padStart(2,"0")}-${(m>=8 || m===1) ? "1" : "2"}`;
+}
+function vorherigesSJ(sj){ const y=parseInt(sj,10)-1; return `${y}/${String((y+1)%100).padStart(2,"0")}`; }
+
+function notenWert(n){
+  const tend = Number(daten.einstellungen.tendenz) || 0.25;
+  const basis = parseInt(n,10);
+  if(n.endsWith("+")) return basis - tend;
+  if(n.endsWith("-")) return basis + tend;
+  return basis;
+}
+function farbe(w){
+  if(w==null) return "var(--muted)";
+  if(w<1.5) return "var(--g1)"; if(w<2.5) return "var(--g2)"; if(w<3.5) return "var(--g3)";
+  if(w<4.5) return "var(--g4)"; if(w<5.5) return "var(--g5)"; return "var(--g6)";
+}
+
+// ---------- Datenmodell ----------
+function leereDaten(){
+  return {
+    app: APP, schemaVersion: SCHEMA, aktualisiert: new Date().toISOString(),
+    einstellungen: {kind:"", tendenz:0.25, zeitraum: aktuellerZeitraum(), schuljahre:[{sj:aktuellesSJ(), klasse:"", stufe:null, zusatz:""}], eingerichtet:false},
+    faecher: STD_FAECHER.map(n => ({id:uid(), name:n, gewichte:{...STD_GEWICHTE}, ziel:null})),
+    noten: []
+  };
+}
+function migrieren(d){
+  if(!d || typeof d!=="object") return null;
+  if(d.app !== APP) return null;
+  d.einstellungen = Object.assign({kind:"", tendenz:0.25, zeitraum: aktuellerZeitraum()}, d.einstellungen||{});
+  d.faecher = Array.isArray(d.faecher) ? d.faecher : [];
+  d.faecher.forEach(f => f.gewichte = Object.assign({...STD_GEWICHTE}, f.gewichte||{}));
+  d.noten = Array.isArray(d.noten) ? d.noten : [];
+  // v2: Zielschnitt je Fach
+  if((d.schemaVersion||1) < 2){ d.faecher.forEach(f => { if(f.ziel===undefined) f.ziel = null; }); }
+  // v3: Schuljahre mit Klasse; immer sicherstellen, dass jedes Schuljahr mit Noten existiert
+  if(!Array.isArray(d.einstellungen.schuljahre)) d.einstellungen.schuljahre = [];
+  const sjs = new Set(d.einstellungen.schuljahre.map(x=>x.sj));
+  const fehlend = new Set(d.noten.map(n=>sjVon(n.zeitraum)));
+  if(!d.einstellungen.schuljahre.length) fehlend.add(aktuellesSJ());
+  fehlend.add(sjVon(d.einstellungen.zeitraum));
+  fehlend.forEach(sj => { if(!sjs.has(sj)) d.einstellungen.schuljahre.push({sj, klasse:""}); });
+  // v4: Klasse als Stufe + Zusatz
+  d.einstellungen.schuljahre.forEach(e => {
+    if(e.stufe===undefined){ const m=String(e.klasse||"").match(/^(\d+)\s*(.*)$/); e.stufe = m ? +m[1] : null; e.zusatz = m ? m[2].trim().toLowerCase() : ""; }
+    e.klasse = klasseText(e);
+  });
+  if(!d.einstellungen.eingerichtet) d.einstellungen.eingerichtet = d.einstellungen.schuljahre.some(e=>e.stufe) || d.noten.length>0;
+  d.schemaVersion = SCHEMA;
+  return d;
+}
+
+// ---------- Speicher: localStorage + IndexedDB ----------
+function idbOpen(){
+  return new Promise((res,rej)=>{
+    if(!("indexedDB" in window)) return rej("kein IndexedDB");
+    const r = indexedDB.open(DB_NAME,1);
+    r.onupgradeneeded = () => r.result.createObjectStore("store");
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+async function idbGet(){
+  try{ const db=await idbOpen(); return await new Promise(res=>{ const q=db.transaction("store").objectStore("store").get("daten"); q.onsuccess=()=>res(q.result||null); q.onerror=()=>res(null); }); }
+  catch(e){ return null; }
+}
+async function idbSet(obj){
+  try{ const db=await idbOpen(); await new Promise(res=>{ const t=db.transaction("store","readwrite"); t.objectStore("store").put(obj,"daten"); t.oncomplete=res; t.onerror=res; }); }
+  catch(e){}
+}
+function lsGet(){ try{ const s=localStorage.getItem(LS_KEY); return s?JSON.parse(s):null; }catch(e){ return null; } }
+
+let daten;
+function speichern(){
+  daten.aktualisiert = new Date().toISOString();
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(daten)); }catch(e){ toast("Speichern im Hauptspeicher fehlgeschlagen"); }
+  idbSet(JSON.parse(JSON.stringify(daten)));
+}
+async function laden(){
+  const a = migrieren(lsGet());
+  const b = migrieren(await idbGet());
+  let wieder = false;
+  if(a && b) daten = (b.aktualisiert > a.aktualisiert) ? (wieder=true, b) : a;
+  else if(a) daten = a;
+  else if(b){ daten = b; wieder = true; }
+  else daten = leereDaten();
+  speichern();
+  if(wieder && !a) setTimeout(()=>toast("Daten aus Zweitspeicher wiederhergestellt"),300);
+  try{ navigator.storage && navigator.storage.persist && navigator.storage.persist(); }catch(e){}
+}
+
+// ---------- Berechnung ----------
+function notenImZeitraum(){
+  const z = daten.einstellungen.zeitraum;
+  if(hjVon(z)==="J") return daten.noten.filter(n => sjVon(n.zeitraum) === sjVon(z));
+  return daten.noten.filter(n => n.zeitraum === z);
+}
+function fachSchnitt(fach, liste){
+  const nf = liste.filter(n => n.fachId === fach.id);
+  let summe=0, gew=0; const proArt={};
+  for(const a of ARTEN){
+    const na = nf.filter(n => n.art === a.id);
+    if(!na.length) continue;
+    const m = na.reduce((s,n)=>s+notenWert(n.note),0)/na.length;
+    proArt[a.id] = {schnitt:m, anzahl:na.length};
+    const g = Number(fach.gewichte[a.id])||0;
+    summe += m*g; gew += g;
+  }
+  let schnitt = gew>0 ? summe/gew : null;
+  // Falls nur Arten mit Gewicht 0 vorhanden: einfacher Mittelwert
+  if(schnitt==null && nf.length) schnitt = nf.reduce((s,n)=>s+notenWert(n.note),0)/nf.length;
+  return {schnitt, anzahl:nf.length, proArt};
+}
+
+// ---------- Zielnoten-Rechner ----------
+// Welche Note braucht die nächste Leistung der Art `art`, damit der Fachschnitt höchstens `ziel` ist?
+function benoetigt(fach, liste, art, ziel){
+  const g_a = Number(fach.gewichte[art])||0;
+  if(g_a<=0) return {fehler:"Diese Art hat in diesem Fach 0 % Gewicht und verändert den Schnitt nicht."};
+  const nf = liste.filter(n => n.fachId === fach.id);
+  let C=0, G=0, sum_a=0, n_a=0;
+  for(const a of ARTEN){
+    const na = nf.filter(n => n.art === a.id);
+    const g = Number(fach.gewichte[a.id])||0;
+    if(a.id===art){ n_a=na.length; sum_a=na.reduce((s,n)=>s+notenWert(n.note),0); G+=g; continue; }
+    if(!na.length) continue;
+    C += g * na.reduce((s,n)=>s+notenWert(n.note),0)/na.length; G += g;
+  }
+  const x = (ziel*G - C)*(n_a+1)/g_a - sum_a;
+  // schlechteste Note, deren Wert noch ≤ x ist
+  let beste = null;
+  for(const n of NOTEN){ if(notenWert(n) <= x + 1e-9) beste = n; }
+  return {x, note:beste};
+}
+
+// ---------- Ansichten ----------
+let tab = "uebersicht", ansicht = null, bearbeiteId = null, zielArt = "ka";
+function neuesFormular(fachId, art){
+  const z = daten.einstellungen.zeitraum, sj = sjVon(z);
+  let hj = hjVon(z);
+  if(hj==="J") hj = (sj===aktuellesSJ()) ? hjVon(aktuellerZeitraum()) : "2";
+  const datum = (sj+"-"+hj === aktuellerZeitraum()) ? heute() : "";
+  return {fachId:fachId||null, art:art||"ka", note:null, datum, thema:"", sj, hj};
+}
+let formular = {fachId:null, art:"ka", note:null, datum:heute(), thema:"", sj:null, hj:null};
+
+function render(){
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.tab===tab && !ansicht));
+  zeitraumAuswahl();
+  const kind = daten.einstellungen.kind.trim();
+  $("#title").textContent = kind ? kind : "Noten";
+  if(!daten.einstellungen.eingerichtet) return renderEinrichtung();
+  if(ansicht && ansicht.typ==="fach") return renderFach(ansicht.id);
+  if(tab==="uebersicht") renderUebersicht();
+  else if(tab==="neu") renderNeu();
+  else renderEinstellungen();
+  window.scrollTo(0,0);
+}
+
+function sortierteSJ(){ return [...daten.einstellungen.schuljahre].sort((x,y)=>y.sj.localeCompare(x.sj)); }
+function zeitraumAuswahl(){
+  let h="";
+  for(const e of sortierteSJ()){
+    h += `<optgroup label="${esc(sjLabel(e))}">` + ["1","2","J"].map(hj=>{
+      const z=e.sj+"-"+hj; return `<option value="${z}" ${z===daten.einstellungen.zeitraum?"selected":""}>${esc(zeitraumText(z,true))}</option>`;
+    }).join("") + `</optgroup>`;
+  }
+  $("#zeitraum").innerHTML = h;
+}
+
+function backupHinweis(){
+  const letzt = localStorage.getItem(LS_BACKUP_KEY);
+  if(!daten.noten.length) return "";
+  const tage = letzt ? (Date.now()-new Date(letzt).getTime())/864e5 : 999;
+  if(tage < 14) return "";
+  return `<div class="hint warn tap" onclick="geheZu('einstellungen')">${letzt?`Letztes Backup vor ${Math.floor(tage)} Tagen.`:"Noch kein Backup gemacht."} Tippe hier, um eines zu sichern.</div>`;
+}
+
+function renderUebersicht(){
+  const liste = notenImZeitraum();
+  const zeilen = daten.faecher.map(f => ({f, ...fachSchnitt(f, liste)}));
+  const mitNote = zeilen.filter(z => z.schnitt!=null);
+  const gesamt = mitNote.length ? mitNote.reduce((s,z)=>s+z.schnitt,0)/mitNote.length : null;
+  let h = backupHinweis();
+  h += `<div class="card"><div class="muted small">Gesamtdurchschnitt ${zeitraumText(daten.einstellungen.zeitraum)}</div>
+        <div class="big" style="color:${farbe(gesamt)}">${fmt(gesamt)}</div>
+        <div class="muted small">${liste.length} Noten in ${mitNote.length} Fächern</div></div>`;
+  if(!daten.faecher.length) h += `<div class="empty">Noch keine Fächer. Lege sie in den Einstellungen an.</div>`;
+  else{
+    h += `<div class="list">` + zeilen.map(z => `
+      <div class="item tap" onclick="zeigeFach('${z.f.id}')">
+        <div class="grow"><div class="title">${esc(z.f.name)}</div>
+        <div class="sub">${z.anzahl ? z.anzahl+" Note"+(z.anzahl>1?"n":"")+" · "+ARTEN.filter(a=>z.proArt[a.id]).map(a=>a.kurz+" "+fmt(z.proArt[a.id].schnitt)).join(" · ") : "noch keine Noten"}</div></div>
+        <div class="badge" style="color:${farbe(z.schnitt)}">${fmt(z.schnitt)}</div><span class="chev">›</span>
+      </div>`).join("") + `</div>`;
+  }
+  $("#main").innerHTML = h;
+}
+
+function renderFach(id){
+  const f = daten.faecher.find(x=>x.id===id);
+  if(!f){ ansicht=null; return render(); }
+  const liste = notenImZeitraum();
+  const s = fachSchnitt(f, liste);
+  const nf = liste.filter(n=>n.fachId===id).sort((a,b)=>(b.datum||"").localeCompare(a.datum||""));
+  let h = `<button class="back" onclick="zurueck()">‹ Übersicht</button>
+    <div class="card"><div class="muted small">${esc(f.name)} · ${zeitraumText(daten.einstellungen.zeitraum)}</div>
+    <div class="big" style="color:${farbe(s.schnitt)}">${fmt(s.schnitt)}</div></div>`;
+  h += `<div class="card">` + ARTEN.map(a=>{
+    const p=s.proArt[a.id];
+    return `<div class="w-row"><span>${a.name}<div class="muted small">${p?p.anzahl+"× · Schnitt "+fmt(p.schnitt):"keine Note"}</div></span><b>${f.gewichte[a.id]} %</b></div>`;
+  }).join("") + `<div class="muted small">Arten ohne Note werden herausgerechnet, die übrigen Gewichte anteilig hochgerechnet.</div></div>`;
+  h += `<button class="btn full" onclick="neueNoteFuer('${id}')">＋ Note in ${esc(f.name)}</button>`;
+  h += `<div class="card"><b>Zielnoten-Rechner</b>
+    <div class="muted small">Welche Note ist in der nächsten Leistung nötig, damit der Schnitt dein Ziel erreicht?</div>
+    <label for="z-ziel">Ziel-Schnitt (z. B. 2,5 für eine glatte 2)</label>
+    <input id="z-ziel" inputmode="decimal" placeholder="z. B. 2,5" value="${f.ziel!=null?String(f.ziel).replace('.',','):""}">
+    <label>Nächste Leistung</label>
+    <div class="seg" id="z-art">${ARTEN.map(a=>`<button type="button" data-v="${a.id}" class="${a.id===zielArt?"on":""}">${a.kurz==="KA"?"Klassenarbeit":a.name.split(" /")[0]}</button>`).join("")}</div>
+    <div id="z-erg" style="margin-top:12px"></div></div>`;
+  if(!nf.length) h += `<div class="empty">Noch keine Noten in diesem Halbjahr.</div>`;
+  else h += `<div class="list">` + nf.map(n=>{
+    const a = ARTEN.find(x=>x.id===n.art);
+    return `<div class="item tap" onclick="bearbeite('${n.id}')">
+      <div class="grow"><div class="title">${a?a.name:n.art}</div><div class="sub">${n.datum?datumDE(n.datum):(hjVon(n.zeitraum)+". Hj.")}${n.thema?" · "+esc(n.thema):""}</div></div>
+      <div class="badge" style="color:${farbe(notenWert(n.note))}">${esc(n.note)}</div><span class="chev">›</span></div>`;
+  }).join("") + `</div>`;
+  $("#main").innerHTML = h;
+  const rechne = () => {
+    const roh = $("#z-ziel").value.trim().replace(",",".");
+    const ziel = roh==="" ? null : Number(roh);
+    const el = $("#z-erg");
+    if(ziel==null){ el.innerHTML = `<div class="muted small">Trage einen Ziel-Schnitt ein.</div>`; return; }
+    if(isNaN(ziel) || ziel<1 || ziel>6){ el.innerHTML = `<div class="muted small">Bitte einen Wert zwischen 1 und 6 eingeben.</div>`; return; }
+    const r = benoetigt(f, liste, zielArt, ziel);
+    if(r.fehler){ el.innerHTML = `<div class="hint">${r.fehler}</div>`; return; }
+    const artName = ARTEN.find(a=>a.id===zielArt).name;
+    if(r.x >= 6) el.innerHTML = `<div class="hint">Ziel ${fmt(ziel)} ist sicher: Auch mit einer 6 in der nächsten Leistung (${artName}) bleibt der Schnitt bei höchstens ${fmt(ziel)}.</div>`;
+    else if(!r.note) el.innerHTML = `<div class="hint warn">Mit einer einzigen Note ist ${fmt(ziel)} nicht erreichbar${r.x>0?`, rechnerisch wäre ${fmt(r.x)} nötig`:""}. Es braucht mehrere gute Leistungen.</div>`;
+    else el.innerHTML = `<div class="hint">Nötig ist mindestens eine <b style="font-size:20px;color:${farbe(notenWert(r.note))}">${r.note}</b> (rechnerisch ${fmt(r.x)}) in der nächsten Leistung (${artName}).</div>`;
+  };
+  $("#z-ziel").oninput = () => {
+    const v = Number($("#z-ziel").value.trim().replace(",","."));
+    f.ziel = ($("#z-ziel").value.trim()==="" || isNaN(v)) ? null : v; speichern(); rechne();
+  };
+  $("#z-art").onclick = e => { const v=e.target.dataset.v; if(!v) return; zielArt=v; [...e.currentTarget.children].forEach(b=>b.classList.toggle("on",b.dataset.v===v)); rechne(); };
+  rechne();
+}
+
+function renderNeu(){
+  if(!formular.sj || !daten.einstellungen.schuljahre.some(e=>e.sj===formular.sj)) formular = Object.assign(neuesFormular(formular.fachId, formular.art), {note:formular.note});
+  if(!formular.fachId || !daten.faecher.some(f=>f.id===formular.fachId)) formular.fachId = daten.faecher[0]?.id || null;
+  if(!daten.faecher.length){ $("#main").innerHTML = `<div class="empty">Lege zuerst Fächer in den Einstellungen an.</div>`; return; }
+  const n = bearbeiteId ? daten.noten.find(x=>x.id===bearbeiteId) : null;
+  let h = `<h2>${n?"Note bearbeiten":"Neue Note"}</h2>
+  <label for="f-fach">Fach</label>
+  <select id="f-fach">${daten.faecher.map(f=>`<option value="${f.id}" ${f.id===formular.fachId?"selected":""}>${esc(f.name)}</option>`).join("")}</select>
+  <label for="f-sj">Klasse</label>
+  <select id="f-sj">${sortierteSJ().map(e=>`<option value="${e.sj}" ${e.sj===formular.sj?"selected":""}>${esc(sjLabel(e))}</option>`).join("")}</select>
+  <label>Halbjahr</label><div class="seg" id="f-hj">${["1","2"].map(h=>`<button type="button" data-v="${h}" class="${h===formular.hj?"on":""}" aria-pressed="${h===formular.hj}">${h}. Halbjahr</button>`).join("")}</div>
+  <label>Art</label><div class="seg" id="f-art">${ARTEN.map(a=>`<button type="button" data-v="${a.id}" class="${a.id===formular.art?"on":""}">${a.name}</button>`).join("")}</div>
+  <label>Note <span class="gewaehlt" id="f-gew">${formular.note?"gewählt: "+formular.note:""}</span></label><div class="grid" id="f-note">${NOTEN.map(x=>`<button type="button" data-v="${x}" class="${x===formular.note?"on":""}" aria-pressed="${x===formular.note}">${x}</button>`).join("")}</div>
+  <label for="f-datum">Datum (optional, setzt Klasse und Halbjahr passend)</label><input type="date" id="f-datum" value="${formular.datum}">
+  <label for="f-thema">Thema (optional)</label><input id="f-thema" value="${esc(formular.thema)}" placeholder="z. B. Bruchrechnung">
+  <button class="btn full" id="f-speichern">${n?"Änderung speichern":"Note speichern"}</button>`;
+  if(n) h += `<div class="btns" style="margin-top:8px"><button class="btn sec" onclick="abbrechen()">Abbrechen</button><button class="btn danger" onclick="loescheNote('${n.id}')">Löschen</button></div>`;
+  $("#main").innerHTML = h;
+  $("#f-fach").onchange = e => formular.fachId = e.target.value;
+  $("#f-art").onclick = e => { const btn=e.target.closest("button"); if(!btn) return; formular.art=btn.dataset.v; [...e.currentTarget.children].forEach(b=>b.classList.toggle("on",b.dataset.v===formular.art)); };
+  const waehle = (box, v) => [...box.children].forEach(b=>{ const on=b.dataset.v===v; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
+  $("#f-note").onclick = e => { const btn=e.target.closest("button"); if(!btn) return; formular.note=btn.dataset.v; waehle(e.currentTarget, formular.note); $("#f-gew").textContent="gewählt: "+formular.note; };
+  const datumPruefen = () => { if(formular.datum && zeitraumAusDatum(formular.datum) !== formular.sj+"-"+formular.hj){ formular.datum=""; $("#f-datum").value=""; } };
+  $("#f-hj").onclick = e => { const btn=e.target.closest("button"); if(!btn) return; formular.hj=btn.dataset.v; waehle(e.currentTarget, formular.hj); datumPruefen(); };
+  $("#f-sj").onchange = e => { formular.sj = e.target.value; datumPruefen(); };
+  $("#f-datum").onchange = e => {
+    formular.datum = e.target.value; if(!formular.datum) return;
+    const [sj, hj] = zeitraumAusDatum(formular.datum).split("-");
+    if(!daten.einstellungen.schuljahre.some(x=>x.sj===sj)){
+      const ref = daten.einstellungen.schuljahre.find(x=>x.stufe);
+      const stufe = ref ? ref.stufe + (parseInt(sj,10)-parseInt(ref.sj,10)) : null;
+      const e = neueKlasse(sj, stufe, ref ? ref.zusatz : ""); speichern(); toast(sjLabel(e)+" angelegt");
+    }
+    formular.sj = sj; formular.hj = hj; renderNeu();
+  };
+  $("#f-thema").oninput = e => formular.thema = e.target.value;
+  $("#f-speichern").onclick = speichereNote;
+}
+
+function speichereNote(){
+  if(!formular.note){ toast("Bitte eine Note wählen"); return; }
+  const zr = formular.sj+"-"+formular.hj;
+  const eintrag = {fachId:formular.fachId, art:formular.art, note:formular.note, datum:formular.datum||"", thema:formular.thema.trim(), zeitraum:zr};
+  if(bearbeiteId){
+    const n = daten.noten.find(x=>x.id===bearbeiteId);
+    Object.assign(n, eintrag);
+  } else {
+    daten.noten.push({id:uid(), ...eintrag});
+  }
+  // Ansicht auf das Halbjahr der Note umstellen, falls sie sonst nicht sichtbar wäre
+  const akt = daten.einstellungen.zeitraum;
+  if(!(akt===zr || (hjVon(akt)==="J" && sjVon(akt)===formular.sj))) daten.einstellungen.zeitraum = zr;
+  speichern();
+  const fachId = formular.fachId;
+  toast(bearbeiteId ? "Geändert" : "Gespeichert");
+  bearbeiteId = null;
+  formular = neuesFormular(fachId, formular.art);
+  ansicht = {typ:"fach", id:fachId}; render();
+}
+
+function renderEinstellungen(){
+  const letzt = localStorage.getItem(LS_BACKUP_KEY);
+  let h = `<h2>Allgemein</h2>
+  <label for="e-kind">Name des Kindes (optional, wird nur auf diesem Gerät gespeichert)</label>
+  <input id="e-kind" value="${esc(daten.einstellungen.kind)}">
+  <label for="e-tend">Wert für Tendenz (+ / −)</label>
+  <select id="e-tend">${[[0.25,"0,25 (2+ = 1,75)"],[0.3,"0,3 (2+ = 1,7)"],[0.33,"0,33 (2+ = 1,67)"],[0.5,"0,5 (2+ = 1,5)"]].map(([v,t])=>`<option value="${v}" ${Number(daten.einstellungen.tendenz)===v?"selected":""}>${t}</option>`).join("")}</select>
+
+  <h2>Klassen</h2>
+  <div class="muted small">Zu jedem Schuljahr gehört eine Klasse. Frühere Klassen kannst du jederzeit ergänzen und dort Noten nachtragen.</div>
+  <div class="list">${sortierteSJ().map(e=>{
+    const anz = daten.noten.filter(n=>sjVon(n.zeitraum)===e.sj).length;
+    return `<div class="item"><div class="grow"><div class="title">${esc(sjLabel(e))}</div><div class="sub">${anz} Noten</div></div>
+      <select class="kl-stufe" data-sj="${e.sj}" aria-label="Klassenstufe" style="width:72px;padding:10px 6px">${["",...STUFEN].map(k=>`<option value="${k}" ${String(e.stufe||"")===String(k)?"selected":""}>${k||"–"}</option>`).join("")}</select>
+      <select class="kl-zusatz" data-sj="${e.sj}" aria-label="Zusatz" style="width:60px;padding:10px 6px">${ZUSAETZE.map(z=>`<option value="${z}" ${(e.zusatz||"")===z?"selected":""}>${z||"–"}</option>`).join("")}</select>
+      ${anz?"":`<button class="btn danger" style="padding:0 8px" onclick="sjLoeschen('${e.sj}')" aria-label="Klasse entfernen">✕</button>`}</div>`;
+  }).join("")}</div>
+  <div class="btns"><button class="btn sec" onclick="sjHinzufuegen()">＋ Frühere Klasse</button><button class="btn sec" onclick="sjNaechstes()">＋ Nächste Klasse</button></div>
+  <button class="btn sec full" onclick="sjAutomatisch()">Alle Klassen ab Klasse 5 anlegen</button>
+
+  <h2>Fächer und Gewichtung</h2>
+  <div class="muted small">Tippe auf ein Fach, um Name und Gewichtung zu ändern.</div>
+  <div class="list">${daten.faecher.map(f=>`<div class="item tap" onclick="fachBearbeiten('${f.id}')"><div class="grow"><div class="title">${esc(f.name)}</div>
+    <div class="sub">${ARTEN.map(a=>a.kurz+" "+f.gewichte[a.id]+" %").join(" · ")}</div></div><span class="chev">›</span></div>`).join("")}</div>
+  <button class="btn sec full" onclick="fachBearbeiten(null)">＋ Fach hinzufügen</button>
+  <div id="fach-editor"></div>
+
+  <h2>Backup</h2>
+  <div class="muted small">Die Daten liegen nur auf diesem iPhone. Sichere regelmäßig, z. B. in der Dateien-App oder als Notiz. ${letzt?"Letztes Backup: "+datumDE(letzt.slice(0,10)):"Noch kein Backup."}</div>
+  <div class="btns" style="margin-top:10px"><button class="btn" onclick="backupDatei()">Als Datei sichern</button><button class="btn sec" onclick="backupText()">Als Text</button></div>
+  <div id="backup-text"></div>
+  <h2>Wiederherstellen</h2>
+  <div class="btns"><button class="btn sec" onclick="$('#import-datei').click()">Aus Datei</button><button class="btn sec" onclick="importTextZeigen()">Aus Text</button></div>
+  <input type="file" id="import-datei" accept=".json,application/json,text/plain" style="display:none">
+  <div id="import-text"></div>
+
+  <h2>Info</h2>
+  <div class="card small"><div>Version ${VERSION}</div>
+  <div class="muted">Alle Daten bleiben auf diesem Gerät. Die App sendet nichts an Server. Bitte nur in der App vom Home-Bildschirm arbeiten, der normale Safari-Tab hat einen eigenen Speicher.</div></div>
+  <button class="btn danger full" onclick="allesLoeschen()">Alle Noten löschen</button>`;
+  $("#main").innerHTML = h;
+  $("#e-kind").onchange = e => { daten.einstellungen.kind = e.target.value; speichern(); render(); };
+  document.querySelectorAll("select.kl-stufe, select.kl-zusatz").forEach(sel => sel.onchange = () => {
+    const e = daten.einstellungen.schuljahre.find(x=>x.sj===sel.dataset.sj);
+    if(sel.classList.contains("kl-stufe")) e.stufe = sel.value ? +sel.value : null; else e.zusatz = sel.value;
+    e.klasse = klasseText(e); if(e.stufe) daten.einstellungen.eingerichtet = true;
+    speichern(); toast("Gespeichert"); render();
+  });
+  $("#e-tend").onchange = e => { daten.einstellungen.tendenz = Number(e.target.value); speichern(); toast("Gespeichert"); };
+  $("#import-datei").onchange = async e => { const f=e.target.files[0]; if(!f) return; importieren(await f.text()); e.target.value=""; };
+}
+
+function fachBearbeiten(id){
+  const f = id ? daten.faecher.find(x=>x.id===id) : {id:null, name:"", gewichte:{...STD_GEWICHTE}};
+  const el = $("#fach-editor");
+  el.innerHTML = `<div class="card"><b>${id?"Fach bearbeiten":"Neues Fach"}</b>
+    <label for="fe-name">Name</label><input id="fe-name" value="${esc(f.name)}">
+    <label>Gewichtung in Prozent</label>
+    ${ARTEN.map(a=>`<div class="w-row"><span>${a.name}</span><input type="number" inputmode="numeric" min="0" max="100" id="fe-${a.id}" value="${f.gewichte[a.id]}"></div>`).join("")}
+    <div class="muted small" id="fe-summe"></div>
+    <div class="btns" style="margin-top:10px"><button class="btn" id="fe-ok">Speichern</button><button class="btn sec" onclick="$('#fach-editor').innerHTML=''">Abbrechen</button></div>
+    ${id?`<button class="btn danger full" onclick="fachLoeschen('${id}')">Fach löschen</button>`:""}</div>`;
+  const summe = () => { const s=ARTEN.reduce((t,a)=>t+(Number($("#fe-"+a.id).value)||0),0); $("#fe-summe").textContent = "Summe: "+s+" %"+(s!==100?" (wird anteilig umgerechnet)":""); };
+  ARTEN.forEach(a=>$("#fe-"+a.id).oninput=summe); summe();
+  $("#fe-ok").onclick = () => {
+    const name = $("#fe-name").value.trim(); if(!name){ toast("Bitte einen Namen eingeben"); return; }
+    const g = {}; ARTEN.forEach(a=>g[a.id]=Math.max(0,Number($("#fe-"+a.id).value)||0));
+    if(id){ f.name=name; f.gewichte=g; } else daten.faecher.push({id:uid(), name, gewichte:g});
+    speichern(); toast("Gespeichert"); renderEinstellungen();
+  };
+  el.scrollIntoView({behavior:"smooth"});
+}
+function neueKlasse(sj, stufe, zusatz){
+  const e = {sj, stufe: stufe && stufe>=5 && stufe<=13 ? stufe : null, zusatz: zusatz||""}; e.klasse = klasseText(e);
+  daten.einstellungen.schuljahre.push(e); return e;
+}
+function sjHinzufuegen(){
+  const alt = sortierteSJ().slice(-1)[0];
+  const e = neueKlasse(sjVerschieben(alt.sj,-1), alt.stufe ? alt.stufe-1 : null, alt.zusatz);
+  speichern(); toast(sjLabel(e)+" angelegt"); renderEinstellungen();
+}
+function sjNaechstes(){
+  const neu = sortierteSJ()[0];
+  const e = neueKlasse(sjVerschieben(neu.sj,1), neu.stufe ? neu.stufe+1 : null, neu.zusatz);
+  speichern(); toast(sjLabel(e)+" angelegt"); renderEinstellungen();
+}
+function klassenAnlegen(stufe, zusatz, frueher){
+  const sjAkt = aktuellesSJ();
+  let akt = daten.einstellungen.schuljahre.find(x=>x.sj===sjAkt);
+  if(!akt) akt = neueKlasse(sjAkt, stufe, zusatz); else { akt.stufe=stufe; akt.zusatz=zusatz; akt.klasse=klasseText(akt); }
+  let neu = 0;
+  if(frueher){
+    for(let k=stufe-1, sj=sjVerschieben(sjAkt,-1); k>=5; k--, sj=sjVerschieben(sj,-1)){
+      const e = daten.einstellungen.schuljahre.find(x=>x.sj===sj);
+      if(!e){ neueKlasse(sj, k, zusatz); neu++; }
+      else if(!e.stufe){ e.stufe=k; e.zusatz=zusatz; e.klasse=klasseText(e); }
+    }
+  }
+  daten.einstellungen.eingerichtet = true;
+  return neu;
+}
+function sjAutomatisch(){
+  const akt = daten.einstellungen.schuljahre.find(x=>x.sj===aktuellesSJ());
+  if(!akt || !akt.stufe){ alert("Wähle zuerst beim Schuljahr "+aktuellesSJ()+" die aktuelle Klasse aus."); return; }
+  const neu = klassenAnlegen(akt.stufe, akt.zusatz, true);
+  speichern(); toast(neu ? neu+" Klassen angelegt" : "Alle Klassen sind schon da"); renderEinstellungen();
+}
+function renderEinrichtung(){
+  $("#main").innerHTML = `<h2>Willkommen</h2>
+  <div class="muted">In welche Klasse geht dein Kind im Schuljahr ${aktuellesSJ()}?</div>
+  <div class="card">
+    <label>Klassenstufe</label><div class="grid" id="ei-stufe">${STUFEN.map(k=>`<button type="button" data-v="${k}">${k}</button>`).join("")}</div>
+    <label>Zusatz (optional)</label><div class="seg" id="ei-zusatz">${ZUSAETZE.map(z=>`<button type="button" data-v="${z}" class="${z===""?"on":""}">${z||"keiner"}</button>`).join("")}</div>
+    <label style="display:flex;align-items:center;gap:10px;color:var(--text);font-size:16px"><input type="checkbox" id="ei-frueher" checked style="width:24px;height:24px">Frühere Klassen ab Klasse 5 anlegen, um Noten nachzutragen</label>
+    <button class="btn full" id="ei-ok">Los geht's</button>
+  </div>
+  <button class="btn sec full" id="ei-spaeter">Später festlegen</button>`;
+  let stufe=null, zusatz="";
+  $("#ei-stufe").onclick = e => { const b=e.target.closest("button"); if(!b) return; stufe=+b.dataset.v; [...e.currentTarget.children].forEach(x=>x.classList.toggle("on",x===b)); };
+  $("#ei-zusatz").onclick = e => { const b=e.target.closest("button"); if(!b) return; zusatz=b.dataset.v; [...e.currentTarget.children].forEach(x=>x.classList.toggle("on",x===b)); };
+  $("#ei-ok").onclick = () => {
+    if(!stufe){ toast("Bitte eine Klassenstufe wählen"); return; }
+    const neu = klassenAnlegen(stufe, zusatz, $("#ei-frueher").checked);
+    daten.einstellungen.zeitraum = aktuellerZeitraum();
+    speichern(); toast("Klasse "+stufe+zusatz+(neu?", dazu "+neu+" frühere":"")+" angelegt"); render();
+  };
+  $("#ei-spaeter").onclick = () => { daten.einstellungen.eingerichtet = true; speichern(); render(); };
+}
+function sjLoeschen(sj){
+  if(daten.einstellungen.schuljahre.length<=1){ toast("Mindestens ein Schuljahr bleibt"); return; }
+  daten.einstellungen.schuljahre = daten.einstellungen.schuljahre.filter(x=>x.sj!==sj);
+  if(sjVon(daten.einstellungen.zeitraum)===sj) daten.einstellungen.zeitraum = sortierteSJ()[0].sj+"-1";
+  speichern(); renderEinstellungen();
+}
+function fachLoeschen(id){
+  const anz = daten.noten.filter(n=>n.fachId===id).length;
+  if(!confirm(anz ? `Fach mit ${anz} Noten löschen? Die Noten werden ebenfalls gelöscht.` : "Fach löschen?")) return;
+  daten.faecher = daten.faecher.filter(f=>f.id!==id);
+  daten.noten = daten.noten.filter(n=>n.fachId!==id);
+  speichern(); renderEinstellungen();
+}
+
+// ---------- Backup ----------
+function backupJSON(){ return JSON.stringify(daten, null, 1); }
+function backupErledigt(){ localStorage.setItem(LS_BACKUP_KEY, new Date().toISOString()); }
+async function backupDatei(){
+  const name = `${APP}-backup-${heute()}.json`;
+  const inhalt = backupJSON();
+  try{
+    const file = new File([inhalt], name, {type:"application/json"});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file], title:name});
+      backupErledigt(); toast("Backup geteilt"); renderEinstellungen(); return;
+    }
+  }catch(e){ if(e && e.name==="AbortError") return; }
+  const url = URL.createObjectURL(new Blob([inhalt],{type:"application/json"}));
+  const a = document.createElement("a"); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 5000);
+  backupErledigt(); toast("Backup gespeichert"); renderEinstellungen();
+}
+function backupText(){
+  $("#backup-text").innerHTML = `<label for="bt">Backup-Text</label><textarea id="bt" readonly>${esc(backupJSON())}</textarea>
+  <div class="btns" style="margin-top:8px"><button class="btn sec" id="bt-copy">Kopieren</button><button class="btn sec" id="bt-share">Teilen</button></div>`;
+  $("#bt-copy").onclick = async () => {
+    try{ await navigator.clipboard.writeText($("#bt").value); }catch(e){ const t=$("#bt"); t.removeAttribute("readonly"); t.select(); document.execCommand("copy"); t.setAttribute("readonly",""); }
+    backupErledigt(); toast("Kopiert");
+  };
+  $("#bt-share").onclick = async () => {
+    try{ await navigator.share({text:$("#bt").value, title:"Noten-Backup "+heute()}); backupErledigt(); }catch(e){}
+  };
+}
+function importTextZeigen(){
+  $("#import-text").innerHTML = `<label for="it">Backup-Text einfügen</label><textarea id="it"></textarea>
+  <button class="btn full" id="it-ok">Wiederherstellen</button>`;
+  $("#it-ok").onclick = () => importieren($("#it").value);
+}
+function importieren(text){
+  let obj;
+  try{ obj = JSON.parse(text.trim()); }catch(e){ alert("Das ist kein gültiges Backup (kein JSON)."); return; }
+  if(!obj || obj.app !== APP){ alert("Dieses Backup gehört nicht zur Noten-App."); return; }
+  const neu = migrieren(obj);
+  if(!confirm(`Backup vom ${datumDE((neu.aktualisiert||"").slice(0,10))} mit ${neu.noten.length} Noten laden? Die aktuellen Daten werden ersetzt.`)) return;
+  daten = neu; speichern(); toast("Wiederhergestellt"); tab="uebersicht"; ansicht=null; render();
+}
+function allesLoeschen(){
+  if(!confirm("Wirklich alle Noten löschen? Fächer bleiben erhalten. Das lässt sich nur mit einem Backup rückgängig machen.")) return;
+  daten.noten = []; speichern(); toast("Alle Noten gelöscht"); render();
+}
+
+// ---------- Navigation ----------
+function geheZu(t){ tab=t; ansicht=null; if(t!=="neu") bearbeiteId=null; render(); }
+function zeigeFach(id){ ansicht={typ:"fach", id}; render(); }
+function zurueck(){ ansicht=null; tab="uebersicht"; render(); }
+function neueNoteFuer(id){ bearbeiteId=null; formular=neuesFormular(id); ansicht=null; tab="neu"; render(); }
+function bearbeite(nid){
+  const n = daten.noten.find(x=>x.id===nid); if(!n) return;
+  bearbeiteId = nid; formular = {fachId:n.fachId, art:n.art, note:n.note, datum:n.datum||"", thema:n.thema||"", sj:sjVon(n.zeitraum), hj:hjVon(n.zeitraum)};
+  ansicht=null; tab="neu"; render();
+}
+function abbrechen(){ const id=formular.fachId; bearbeiteId=null; formular=neuesFormular(id); ansicht={typ:"fach", id}; render(); }
+function loescheNote(nid){
+  if(!confirm("Diese Note löschen?")) return;
+  daten.noten = daten.noten.filter(n=>n.id!==nid); speichern();
+  const id = formular.fachId; bearbeiteId=null; formular=neuesFormular(id);
+  toast("Gelöscht"); ansicht={typ:"fach", id}; render();
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  if(b.dataset.tab==="neu"){ bearbeiteId=null; formular=neuesFormular(formular.fachId, formular.art); }
+  geheZu(b.dataset.tab);
+});
+$("#zeitraum").onchange = e => { daten.einstellungen.zeitraum = e.target.value; speichern(); render(); };
+
+laden().then(render);
+</script>
+</body>
+</html>
